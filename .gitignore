@@ -1,0 +1,7 @@
+data/
+new_raw_datasets/
+.env
+__pycache__/
+logs/
+*.pkl
+.vscode/

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your History</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        .chart-box {
+            width: 400px;
+            margin: 50px auto;
+            background: #111827;
+            padding: 20px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Your Search History</h2>
+
+<div class="chart-box">
+    <canvas id="historyChart"></canvas>
+</div>
+
+<!-- ✅ SAFE way to pass Jinja data -->
+<script id="history-data" type="application/json">
+{
+  "labels": {{ labels | tojson }},
+  "values": {{ values | tojson }}
+}
+</script>
+
+<script>
+    const rawData = JSON.parse(
+        document.getElementById("history-data").textContent
+    );
+
+    const ctx = document.getElementById("historyChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "pie",
+        data: {
+            labels: rawData.labels,
+            datasets: [{
+                data: rawData.values,
+                backgroundColor: [
+                    "#ef4444", // REAL
+                    "#22c55e", // FAKE
+                    "#facc15"  // UNCERTAIN
+                ]
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "white"
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
